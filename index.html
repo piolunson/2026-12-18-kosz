@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosz — do którego pojemnika?</title>
+  <meta name="description" content="Segregacja odpadów w Polsce: wpisz rzecz i sprawdź pojemnik albo butelkomat. Działa offline.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f6f4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6b4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Segregacja odpadów</p>
+      <h1>Kosz</h1>
+      <p class="lede">Wpisz rzecz z domu. Dostaniesz pojemnik albo punkt zbiórki — razem z kaucją za butelki i puszki.</p>
+    </header>
+
+    <form id="search-form" role="search">
+      <label for="q">Czego się pozbywasz?</label>
+      <div class="field">
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="np. słoik, puszka piwa, bateria">
+        <button type="button" id="clear" hidden>Wyczyść</button>
+      </div>
+    </form>
+
+    <div class="chips" role="toolbar" aria-label="Pojemniki">
+      <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+      <button type="button" data-filter="kaucja">Kaucja</button>
+      <button type="button" data-filter="papier">Papier</button>
+      <button type="button" data-filter="szklo">Szkło</button>
+      <button type="button" data-filter="tworzywa">Tworzywa</button>
+      <button type="button" data-filter="bio">Bio</button>
+      <button type="button" data-filter="zmieszane">Zmieszane</button>
+      <button type="button" data-filter="punkt">Punkt zbiórki</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="view"></div>
+
+    <section id="recent" class="recent" hidden>
+      <h2>Ostatnio sprawdzane</h2>
+      <div id="recent-list" class="chips"></div>
+    </section>
+
+    <footer>
+      <p>Działa offline. Ostatnie wyszukiwania zostają tylko w tej przeglądarce.</p>
+      <p>Podpowiedź według jednolitego systemu segregacji i systemu kaucyjnego w 2026 r. Znak kaucji na opakowaniu jest ważniejszy niż kolor pojemnika. Regulamin gminy może się różnić, zwłaszcza przy mięsie w bio i przy styropianie.</p>
+      <p class="keys"><kbd>/</kbd> skupia pole, <kbd>Escape</kbd> je czyści.</p>
+    </footer>
+  </main>
+  <noscript>
+    <p class="noscript">Włącz JavaScript, żeby przeszukać spis. Internet nie jest potrzebny.</p>
+  </noscript>
+  <script src="script.js"></script>
+</body>
+</html>
